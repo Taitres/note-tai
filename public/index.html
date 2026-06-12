@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>一打木Note</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="composer" aria-label="新增暂存">
+        <div class="brand">
+          <div>
+            <p class="eyebrow">一打木Note</p>
+            <h1>文本和文件暂存</h1>
+          </div>
+          <div class="status" id="status">连接中</div>
+        </div>
+
+        <form id="textForm" class="text-form">
+          <textarea id="textInput" placeholder="粘贴一段文本、链接、验证码、待办..." rows="5"></textarea>
+          <div class="composer-actions">
+            <input id="titleInput" type="text" maxlength="80" placeholder="标题，可选">
+            <button type="submit">暂存文本</button>
+          </div>
+        </form>
+
+        <label class="drop-zone" id="dropZone">
+          <input id="fileInput" type="file" multiple>
+          <span class="drop-title" id="dropTitle">选择或拖入文件</span>
+          <span class="drop-copy" id="dropCopy">上传后，同一网络里的其他设备刷新页面即可下载</span>
+          <span class="upload-progress" id="uploadProgress" hidden>
+            <span id="uploadProgressFill"></span>
+          </span>
+        </label>
+      </section>
+
+      <section class="toolbar" aria-label="列表操作">
+        <div>
+          <strong id="countLabel">0 条暂存</strong>
+          <span id="lastSync">尚未同步</span>
+        </div>
+        <div class="toolbar-right">
+          <input id="searchInput" type="text" placeholder="搜索..." autocomplete="off">
+          <button id="refreshButton" type="button">刷新</button>
+        </div>
+      </section>
+
+      <section class="items" id="items" aria-live="polite"></section>
+      <template id="emptyTemplate">
+        <div class="empty">
+          <strong>这里还没有内容</strong>
+          <span>先放一段文本或一个文件，另一台设备打开同一个地址就能取走。</span>
+        </div>
+      </template>
+    </main>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

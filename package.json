@@ -1,0 +1,12 @@
+{
+  "name": "yidamu-note",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny LAN text and file stash for sharing between devices.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
