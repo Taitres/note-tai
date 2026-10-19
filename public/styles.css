@@ -8,12 +8,18 @@
   --accent: #147a6f;
   --accent-strong: #0d5e56;
   --warm: #b75f2a;
+  --vault: #8a5a20;
+  --vault-soft: #fbf3e6;
   --danger: #b3261e;
   --shadow: 0 18px 60px rgba(24, 38, 34, 0.12);
 }
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -51,6 +57,11 @@ button:active {
   transform: translateY(1px);
 }
 
+button:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
 button.secondary {
   background: #edf2ef;
   color: var(--ink);
@@ -75,12 +86,74 @@ button.danger:hover {
   padding: 32px 0 56px;
 }
 
+.storage-tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 30px rgba(24, 38, 34, 0.08);
+}
+
+.storage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 16px;
+}
+
+.storage-tab:hover {
+  background: #edf2ef;
+  color: var(--ink);
+}
+
+.storage-tab.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.storage-tab[data-view="private"].is-active {
+  background: var(--vault);
+}
+
+.tab-mark {
+  width: 8px;
+  height: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.tab-mark-private {
+  border-radius: 2px;
+}
+
 .composer {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: var(--shadow);
   padding: 24px;
+}
+
+.view > .composer {
+  animation: panel-in 260ms ease both;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .brand,
@@ -155,7 +228,8 @@ h1 {
 }
 
 textarea,
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 6px;
@@ -170,13 +244,15 @@ textarea {
   resize: vertical;
 }
 
-input[type="text"] {
+input[type="text"],
+input[type="password"] {
   min-height: 42px;
   padding: 0 12px;
 }
 
 textarea:focus,
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="password"]:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(20, 122, 111, 0.14);
 }
@@ -206,6 +282,185 @@ input[type="text"]:focus {
 .drop-zone.dragging {
   border-color: var(--warm);
   background: #fff8f1;
+}
+
+.private-gate {
+  background:
+    radial-gradient(circle at 50% 0, rgba(138, 90, 32, 0.13), transparent 260px),
+    linear-gradient(145deg, #fffdf9, #ffffff 62%);
+  display: grid;
+  justify-items: center;
+  min-height: 520px;
+  padding: clamp(32px, 7vw, 72px) 24px;
+  text-align: center;
+}
+
+.private-gate h1 {
+  margin-top: 12px;
+}
+
+.private-gate .eyebrow {
+  color: var(--vault);
+  margin-top: 24px;
+}
+
+.vault-intro {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 16px 0 0;
+  max-width: 540px;
+}
+
+.vault-seal {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  border: 1px solid rgba(138, 90, 32, 0.28);
+  border-radius: 50%;
+  background: var(--vault-soft);
+  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, 0.58);
+}
+
+.vault-seal span {
+  position: relative;
+  width: 24px;
+  height: 19px;
+  margin-top: 7px;
+  border: 2px solid var(--vault);
+  border-radius: 4px;
+}
+
+.vault-seal span::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: -13px;
+  width: 14px;
+  height: 13px;
+  border: 2px solid var(--vault);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.pin-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+  text-align: left;
+  width: min(380px, 100%);
+}
+
+.pin-form label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pin-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.pin-row input {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.42em;
+  text-align: center;
+}
+
+.pin-row button {
+  background: var(--vault);
+  min-width: 96px;
+}
+
+.pin-row button:hover {
+  background: #6c4517;
+}
+
+.pin-hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 14px 0 0;
+}
+
+.gate-message {
+  color: var(--danger);
+  min-height: 24px;
+  margin: 12px 0 0;
+}
+
+.gate-message.error {
+  font-weight: 700;
+}
+
+.private-composer {
+  border-top: 4px solid var(--vault);
+}
+
+.private-composer .eyebrow {
+  color: var(--vault);
+}
+
+.vault-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button.compact {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.password-panel {
+  margin-top: 18px;
+  border: 1px solid #eadfce;
+  border-radius: 8px;
+  background: var(--vault-soft);
+}
+
+.password-panel summary {
+  color: var(--vault);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 12px 14px;
+}
+
+.password-panel form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  padding: 0 14px 14px;
+}
+
+.password-panel label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.password-panel input {
+  background: #fff;
+  letter-spacing: 0.24em;
+  text-align: center;
+}
+
+.private-drop {
+  border-color: #cbb38e;
+  background: #fffdf8;
+}
+
+.private-drop.dragging {
+  border-color: var(--vault);
+  background: var(--vault-soft);
+}
+
+.private-item {
+  border-left: 4px solid var(--vault);
 }
 
 .drop-zone input {
@@ -262,6 +517,48 @@ input[type="text"]:focus {
   gap: 2px;
 }
 
+.tag-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -2px 0 14px;
+}
+
+.tag-filter-chip {
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 12px;
+}
+
+.tag-filter-chip:hover {
+  border-color: #9fb2ab;
+  background: #f7faf8;
+  color: var(--ink);
+}
+
+.tag-filter-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.tag-filter-chip.is-active:hover {
+  background: var(--accent-strong);
+}
+
+#privateView .tag-filter-chip.is-active {
+  border-color: var(--vault);
+  background: var(--vault);
+}
+
+#privateView .tag-filter-chip.is-active:hover {
+  background: #6c4517;
+}
+
 .items {
   display: grid;
   gap: 12px;
@@ -273,6 +570,12 @@ input[type="text"]:focus {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 18px;
+  touch-action: manipulation;
+}
+
+.item.editing {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(20, 122, 111, 0.14);
 }
 
 .item-title {
@@ -290,11 +593,74 @@ input[type="text"]:focus {
   font-weight: 800;
 }
 
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.item-tag {
+  min-height: 28px;
+  border: 1px solid #dbe4df;
+  border-radius: 999px;
+  background: #f2f7f4;
+  color: var(--accent-strong);
+  font-size: 12px;
+  padding: 0 10px;
+}
+
+.item-tag:hover {
+  border-color: rgba(20, 122, 111, 0.38);
+  background: #e5f0ec;
+}
+
+.private-item .item-tag {
+  border-color: #eadfce;
+  background: var(--vault-soft);
+  color: var(--vault);
+}
+
+.edit-tags-field {
+  display: grid;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.edit-tags-field input {
+  min-width: 0;
+  font-weight: 400;
+}
+
 .text-content {
   margin: 14px 0 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.55;
+  cursor: text;
+  user-select: text;
+}
+
+.item-editor {
+  display: block;
+  margin-top: 14px;
+  min-height: 120px;
+  max-height: min(70vh, 640px);
+  padding: 12px;
+  resize: vertical;
+  line-height: 1.55;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.edit-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .item-actions {
@@ -398,8 +764,24 @@ input[type="text"]:focus {
     padding-top: 16px;
   }
 
+  .storage-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .storage-tab {
+    justify-content: center;
+    padding: 0 10px;
+  }
+
   .composer {
     padding: 18px;
+  }
+
+  .private-gate {
+    min-height: 480px;
+    padding: 38px 18px;
   }
 
   .brand,
@@ -422,6 +804,14 @@ input[type="text"]:focus {
     gap: 16px;
   }
 
+  .vault-tools {
+    width: 100%;
+  }
+
+  .vault-tools .status {
+    flex: 1;
+  }
+
   .status {
     width: fit-content;
   }
@@ -439,5 +829,19 @@ input[type="text"]:focus {
   .item-actions a {
     flex: 1;
     justify-content: center;
+  }
+
+  .password-panel form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .pin-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-row button {
+    width: 100%;
   }
 }
